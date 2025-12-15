@@ -1,0 +1,32 @@
+:root { font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #231f20; background: #fffaf6; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+button, input { font: inherit; }
+.navbar { align-items: center; background: rgba(255, 250, 246, .94); border-bottom: 1px solid #f1dfd7; display: flex; justify-content: space-between; padding: 1rem max(5vw, 1.5rem); position: sticky; top: 0; z-index: 2; }
+.navbar nav { align-items: center; display: flex; gap: 1rem; }
+.brand { font-size: 1.35rem; font-weight: 800; text-decoration: none; }
+.page { margin: 0 auto; max-width: 1024px; padding: 3rem max(5vw, 1.5rem); }
+.hero { max-width: 680px; padding: 2rem 0 3rem; }
+.hero h1, .auth-card h1, .detail h1 { font-size: clamp(2.4rem, 7vw, 4.5rem); letter-spacing: -.06em; line-height: .95; margin: .4rem 0 1rem; }
+.eyebrow { color: #c14423; font-size: .8rem; font-weight: 800; letter-spacing: .1em; margin: 0; text-transform: uppercase; }
+.feed { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.post-card { background: white; border: 1px solid #f1dfd7; border-radius: 20px; overflow: hidden; }
+.post-card img { height: 190px; object-fit: cover; width: 100%; }
+.post-card-body { padding: 1.25rem; }
+.post-card h2 { margin: .25rem 0 .65rem; }
+.post-meta { color: #705f59; display: flex; font-size: .9rem; justify-content: space-between; }
+.auth-page { display: grid; min-height: calc(100vh - 73px); place-items: center; }
+.auth-card { background: white; border: 1px solid #f1dfd7; border-radius: 24px; display: grid; gap: 1rem; max-width: 440px; padding: 2rem; width: 100%; }
+label { display: grid; font-weight: 700; gap: .4rem; }
+input { border: 1px solid #cfbbb2; border-radius: 10px; padding: .75rem; }
+.button { background: #e6502d; border: 0; border-radius: 10px; color: white; cursor: pointer; padding: .75rem 1rem; text-decoration: none; }
+.button.small { padding: .5rem .75rem; }
+.link-button { background: transparent; border: 0; cursor: pointer; padding: 0; text-decoration: underline; }
+.notice { background: #fff0ce; border-radius: 10px; padding: .75rem; }
+.notice.error { background: #ffe1dd; color: #922d1c; }
+.profile-heading { align-items: center; display: flex; gap: 1rem; margin-bottom: 2rem; }
+.profile-heading img { border-radius: 50%; height: 72px; object-fit: cover; width: 72px; }
+.detail { max-width: 760px; }
+.detail > img { border-radius: 24px; max-height: 500px; object-fit: cover; width: 100%; }
+.restaurant { color: #c14423; font-size: 1.15rem; font-weight: 700; }
