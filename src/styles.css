@@ -11,7 +11,8 @@ button, input, textarea { font: inherit; }
 .hero h1, .auth-card h1, .detail h1 { font-size: clamp(2.4rem, 7vw, 4.5rem); letter-spacing: -.06em; line-height: .95; margin: .4rem 0 1rem; }
 .eyebrow { color: #c14423; font-size: .8rem; font-weight: 800; letter-spacing: .1em; margin: 0; text-transform: uppercase; }
 .feed { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.post-card { background: white; border: 1px solid #f1dfd7; border-radius: 20px; overflow: hidden; }
+.post-card { animation: rise-in .35s ease both; background: white; border: 1px solid #f1dfd7; border-radius: 20px; overflow: hidden; transition: box-shadow .2s ease, transform .2s ease; }
+.post-card:hover { box-shadow: 0 16px 34px rgba(103, 55, 40, .12); transform: translateY(-3px); }
 .post-card img { height: 190px; object-fit: cover; width: 100%; }
 .post-card-body { padding: 1.25rem; }
 .post-card h2 { margin: .25rem 0 .65rem; }
@@ -34,3 +35,6 @@ textarea { border: 1px solid #cfbbb2; border-radius: 10px; min-height: 110px; pa
 .detail { max-width: 760px; }
 .detail > img { border-radius: 24px; max-height: 500px; object-fit: cover; width: 100%; }
 .restaurant { color: #c14423; font-size: 1.15rem; font-weight: 700; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 620px) { .navbar { align-items: flex-start; flex-direction: column; gap: .75rem; } .navbar nav { flex-wrap: wrap; } .page { padding-top: 2rem; } .post-meta { align-items: flex-start; flex-direction: column; gap: .25rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
