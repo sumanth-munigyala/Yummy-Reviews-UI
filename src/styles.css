@@ -2,7 +2,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 a { color: inherit; }
-button, input { font: inherit; }
+button, input, textarea { font: inherit; }
 .navbar { align-items: center; background: rgba(255, 250, 246, .94); border-bottom: 1px solid #f1dfd7; display: flex; justify-content: space-between; padding: 1rem max(5vw, 1.5rem); position: sticky; top: 0; z-index: 2; }
 .navbar nav { align-items: center; display: flex; gap: 1rem; }
 .brand { font-size: 1.35rem; font-weight: 800; text-decoration: none; }
@@ -16,10 +16,14 @@ button, input { font: inherit; }
 .post-card-body { padding: 1.25rem; }
 .post-card h2 { margin: .25rem 0 .65rem; }
 .post-meta { color: #705f59; display: flex; font-size: .9rem; justify-content: space-between; }
+.post-actions { display: flex; gap: .5rem; margin-top: 1rem; }
+.post-actions button { background: #fff4ef; border: 1px solid #efcfc2; border-radius: 8px; color: #8f3a24; cursor: pointer; padding: .4rem .65rem; }
+.post-actions .danger { color: #a02121; }
 .auth-page { display: grid; min-height: calc(100vh - 73px); place-items: center; }
 .auth-card { background: white; border: 1px solid #f1dfd7; border-radius: 24px; display: grid; gap: 1rem; max-width: 440px; padding: 2rem; width: 100%; }
 label { display: grid; font-weight: 700; gap: .4rem; }
 input { border: 1px solid #cfbbb2; border-radius: 10px; padding: .75rem; }
+textarea { border: 1px solid #cfbbb2; border-radius: 10px; min-height: 110px; padding: .75rem; resize: vertical; }
 .button { background: #e6502d; border: 0; border-radius: 10px; color: white; cursor: pointer; padding: .75rem 1rem; text-decoration: none; }
 .button.small { padding: .5rem .75rem; }
 .link-button { background: transparent; border: 0; cursor: pointer; padding: 0; text-decoration: underline; }

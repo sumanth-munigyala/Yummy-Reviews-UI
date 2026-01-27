@@ -27,4 +27,11 @@ export const api = {
   getPosts: () => request("/allposts"),
   getProfile: () => request("/profile"),
   getPost: (id) => request(`/post/${id}`),
+  getUserProfile: (name) => request(`/usr/${encodeURIComponent(name)}`),
+  createPost: (payload) => request("/newpost", { method: "POST", body: JSON.stringify(payload) }),
+  likePost: (foodId) => request("/like", { method: "PUT", body: JSON.stringify({ foodId }) }),
+  unlikePost: (foodId) => request("/unlike", { method: "PUT", body: JSON.stringify({ foodId }) }),
+  savePost: (foodId) => request("/savepost", { method: "PUT", body: JSON.stringify({ foodId }) }),
+  unsavePost: (foodId) => request("/unsavepost", { method: "PUT", body: JSON.stringify({ foodId }) }),
+  deletePost: (postId) => request(`/delPost/${postId}`, { method: "DELETE" }),
 };
