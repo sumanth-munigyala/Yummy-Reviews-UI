@@ -34,4 +34,8 @@ export const api = {
   savePost: (foodId) => request("/savepost", { method: "PUT", body: JSON.stringify({ foodId }) }),
   unsavePost: (foodId) => request("/unsavepost", { method: "PUT", body: JSON.stringify({ foodId }) }),
   deletePost: (postId) => request(`/delPost/${postId}`, { method: "DELETE" }),
+  getPreferences: () => request("/preferences"),
+  updatePreferences: (payload) => request("/preferences", { method: "PUT", body: JSON.stringify(payload) }),
+  getRecommendations: () => request("/for-you"),
+  getAssistantStatus: () => request("/assistant/status"),
 };

@@ -6,6 +6,7 @@ import Auth from "./screens/Auth";
 import Home from "./screens/Home";
 import NewPost from "./screens/NewPost";
 import PostDetail from "./screens/PostDetail";
+import Preferences from "./screens/Preferences";
 import Profile from "./screens/Profile";
 import UserProfile from "./screens/UserProfile";
 
@@ -47,6 +48,7 @@ function App() {
         <Route path="/profile" element={user ? <Profile /> : <Navigate to="/login" replace />} />
         <Route path="/profile/:name" element={<UserProfile user={user} onUserChange={updateUser} />} />
         <Route path="/newpost" element={user ? <NewPost /> : <Navigate to="/login" replace />} />
+        <Route path="/preferences" element={user ? <Preferences /> : <Navigate to="/login" replace />} />
         <Route path="/post/:id" element={user ? <PostDetail /> : <Navigate to="/login" replace />} />
       </Routes>
     </BrowserRouter>

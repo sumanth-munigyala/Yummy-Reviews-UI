@@ -35,6 +35,13 @@ textarea { border: 1px solid #cfbbb2; border-radius: 10px; min-height: 110px; pa
 .detail { max-width: 760px; }
 .detail > img { border-radius: 24px; max-height: 500px; object-fit: cover; width: 100%; }
 .restaurant { color: #c14423; font-size: 1.15rem; font-weight: 700; }
+.for-you { border-top: 1px solid #f1dfd7; margin: 1rem 0 3rem; padding-top: 2.5rem; }
+.section-heading { align-items: end; display: flex; justify-content: space-between; margin-bottom: 1rem; }
+.section-heading h2 { font-size: 2rem; margin: .2rem 0; }
+.for-you-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.for-you-card { background: #fff0e9; border-radius: 16px; display: grid; gap: .5rem; overflow: hidden; padding-bottom: 1rem; text-decoration: none; }
+.for-you-card img { height: 120px; object-fit: cover; width: 100%; }.for-you-card strong, .for-you-card span { padding: 0 1rem; }.for-you-card span { color: #8f4e3a; font-size: .85rem; }
+.preferences-card { background: white; border: 1px solid #f1dfd7; border-radius: 24px; display: grid; gap: 1rem; margin: 0 auto; max-width: 680px; padding: 2rem; }.preferences-card h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.05em; margin: 0; }.budget-row { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }.toggle { align-items: start; display: flex; font-weight: 400; }.toggle input { margin-top: .25rem; }.toggle span { display: grid; gap: .25rem; }
 @keyframes rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 620px) { .navbar { align-items: flex-start; flex-direction: column; gap: .75rem; } .navbar nav { flex-wrap: wrap; } .page { padding-top: 2rem; } .post-meta { align-items: flex-start; flex-direction: column; gap: .25rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
