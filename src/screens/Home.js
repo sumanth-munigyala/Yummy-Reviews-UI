@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-import { api } from "../api/client";
+import { getPosts } from "../api/posts";
+import { getRecommendations } from "../api/recommendations";
 import PostCard from "../components/PostCard";
 
 export default function Home({ user, onUserChange }) {
@@ -12,7 +13,7 @@ export default function Home({ user, onUserChange }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api.getPosts().then(({ posts: reviews }) => setPosts(reviews)).catch((requestError) => {
+    getPosts().then(({ posts: reviews }) => setPosts(reviews)).catch((requestError) => {
       setError(requestError.message);
     });
   }, []);
@@ -26,7 +27,7 @@ export default function Home({ user, onUserChange }) {
     }
 
     setRecommendationsLoading(true);
-    api.getRecommendations().then((data) => {
+    getRecommendations().then((data) => {
       setRecommendations(data.recommendations || []);
       setRecommendationMessage(data.message || "");
     }).catch(() => setRecommendationMessage("Recommendations are unavailable right now.")).finally(() => {

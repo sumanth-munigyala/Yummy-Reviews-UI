@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { api } from "../api/client";
+import { getAssistantStatus, getPreferences, updatePreferences } from "../api/recommendations";
 
 function toList(value) {
   return value.split(",").map((item) => item.trim()).filter(Boolean);
@@ -21,7 +21,7 @@ export default function Preferences() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    api.getPreferences().then(({ preferences }) => {
+    getPreferences().then(({ preferences }) => {
       setCity(preferences.city || "");
       setCuisines((preferences.cuisines || []).join(", "));
       setDietaryChoices((preferences.dietaryChoices || []).join(", "));
@@ -36,7 +36,7 @@ export default function Preferences() {
   }, [navigate]);
 
   useEffect(() => {
-    api.getAssistantStatus().then(setAssistantStatus).catch(() => setAssistantStatus(null));
+    getAssistantStatus().then(setAssistantStatus).catch(() => setAssistantStatus(null));
   }, []);
 
   async function submit(event) {
@@ -44,7 +44,7 @@ export default function Preferences() {
     setError("");
 
     try {
-      const { preferences } = await api.updatePreferences({
+      const { preferences } = await updatePreferences({
         city,
         cuisines: toList(cuisines),
         dietaryChoices: toList(dietaryChoices),

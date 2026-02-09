@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
-import { api } from "../api/client";
+import { getPost } from "../api/posts";
 
 export default function PostDetail() {
   const { id } = useParams();
@@ -9,7 +9,7 @@ export default function PostDetail() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api.getPost(id).then(({ post: review }) => setPost(review)).catch((requestError) => setError(requestError.message));
+    getPost(id).then(({ post: review }) => setPost(review)).catch((requestError) => setError(requestError.message));
   }, [id]);
 
   if (error) return <main className="page"><p className="notice error">{error}</p></main>;

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
-import { api } from "../api/client";
+import { login, signup } from "../api/auth";
 
 export default function Auth({ mode, onLogin }) {
   const [name, setName] = useState("");
@@ -20,10 +20,10 @@ export default function Auth({ mode, onLogin }) {
 
     try {
       if (isSignup) {
-        await api.signup({ name, email, password });
+        await signup({ name, email, password });
         navigate("/login", { state: { message: "Account created. You can log in now." } });
       } else {
-        const data = await api.login({ email, password });
+        const data = await login({ email, password });
         onLogin(data);
         navigate("/");
       }

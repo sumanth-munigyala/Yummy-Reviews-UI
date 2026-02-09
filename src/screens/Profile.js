@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { api } from "../api/client";
+import { getProfile } from "../api/posts";
 import PostCard from "../components/PostCard";
 
 export default function Profile() {
@@ -8,7 +8,7 @@ export default function Profile() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api.getProfile().then(setProfile).catch((requestError) => setError(requestError.message));
+    getProfile().then(setProfile).catch((requestError) => setError(requestError.message));
   }, []);
 
   if (error) return <main className="page"><p className="notice error">{error}</p></main>;

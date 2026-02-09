@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { api } from "../api/client";
+import { createPost } from "../api/posts";
 
 const cloudName = process.env.REACT_APP_CLOUDINARY_CLOUD_NAME;
 const uploadPreset = process.env.REACT_APP_CLOUDINARY_UPLOAD_PRESET;
@@ -44,7 +44,7 @@ export default function NewPost() {
 
     try {
       const url = await uploadImage();
-      await api.createPost({ title, body, hotel, url });
+      await createPost({ title, body, hotel, url });
       navigate("/profile");
     } catch (requestError) {
       setError(requestError.message);

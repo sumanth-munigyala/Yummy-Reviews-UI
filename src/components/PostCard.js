@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 
-import { api } from "../api/client";
+import { deletePost, likePost, unlikePost } from "../api/posts";
+import { savePost, unsavePost } from "../api/users";
 
 export default function PostCard({ post, user, onPostChange, onUserChange }) {
   const author = post.postedBy?.name || "YummyReviews member";
@@ -21,21 +22,21 @@ export default function PostCard({ post, user, onPostChange, onUserChange }) {
 
   async function toggleLike() {
     await requireUser(async () => {
-      const { post: updatedPost } = hasLiked ? await api.unlikePost(postId) : await api.likePost(postId);
+      const { post: updatedPost } = hasLiked ? await unlikePost(postId) : await likePost(postId);
       onPostChange?.(updatedPost);
     });
   }
 
   async function toggleSave() {
     await requireUser(async () => {
-      const { user: updatedUser } = isSaved ? await api.unsavePost(postId) : await api.savePost(postId);
+      const { user: updatedUser } = isSaved ? await unsavePost(postId) : await savePost(postId);
       onUserChange?.(updatedUser);
     });
   }
 
   async function removePost() {
     if (!window.confirm("Delete this review? This cannot be undone.")) return;
-    await api.deletePost(postId);
+    await deletePost(postId);
     onPostChange?.({ _id: postId, deleted: true });
   }
 

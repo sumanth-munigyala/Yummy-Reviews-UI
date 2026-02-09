@@ -20,22 +20,3 @@ export async function request(path, options = {}) {
 
   return data;
 }
-
-export const api = {
-  signup: (payload) => request("/signup", { method: "POST", body: JSON.stringify(payload) }),
-  login: (payload) => request("/login", { method: "POST", body: JSON.stringify(payload) }),
-  getPosts: () => request("/allposts"),
-  getProfile: () => request("/profile"),
-  getPost: (id) => request(`/post/${id}`),
-  getUserProfile: (name) => request(`/usr/${encodeURIComponent(name)}`),
-  createPost: (payload) => request("/newpost", { method: "POST", body: JSON.stringify(payload) }),
-  likePost: (foodId) => request("/like", { method: "PUT", body: JSON.stringify({ foodId }) }),
-  unlikePost: (foodId) => request("/unlike", { method: "PUT", body: JSON.stringify({ foodId }) }),
-  savePost: (foodId) => request("/savepost", { method: "PUT", body: JSON.stringify({ foodId }) }),
-  unsavePost: (foodId) => request("/unsavepost", { method: "PUT", body: JSON.stringify({ foodId }) }),
-  deletePost: (postId) => request(`/delPost/${postId}`, { method: "DELETE" }),
-  getPreferences: () => request("/preferences"),
-  updatePreferences: (payload) => request("/preferences", { method: "PUT", body: JSON.stringify(payload) }),
-  getRecommendations: () => request("/for-you"),
-  getAssistantStatus: () => request("/assistant/status"),
-};

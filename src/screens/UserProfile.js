@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
-import { api } from "../api/client";
+import { getUserProfile } from "../api/posts";
 import PostCard from "../components/PostCard";
 
 export default function UserProfile({ user, onUserChange }) {
@@ -10,7 +10,7 @@ export default function UserProfile({ user, onUserChange }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api.getUserProfile(name).then(setProfile).catch((requestError) => setError(requestError.message));
+    getUserProfile(name).then(setProfile).catch((requestError) => setError(requestError.message));
   }, [name]);
 
   if (error) return <main className="page"><p className="notice error">{error}</p></main>;
